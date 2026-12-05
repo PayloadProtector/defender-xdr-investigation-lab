@@ -1,0 +1,11 @@
+// Replace the placeholders with values from your authorized lab.
+// Align the lookback with the network hunt before comparing results.
+// This query returns matching logon events, including the recorded outcome.
+let TargetDeviceId = "REPLACE_WITH_DEVICE_ID";
+let TargetRemoteIP = "192.0.2.10";
+let Lookback = 30d;
+DeviceLogonEvents
+| where Timestamp >= ago(Lookback)
+| where DeviceId == TargetDeviceId and RemoteIP == TargetRemoteIP
+| project Timestamp, DeviceName, RemoteIP, ActionType, LogonType, AccountDomain, AccountName
+| order by Timestamp desc
